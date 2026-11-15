@@ -20,7 +20,7 @@ A generalised radar quantitative precipitation estimation (QPE) system for S, C 
 ## Quick start
 
 ```bash
-pip install git+https://github.com/manmeet3591/radarwow-pipeline git+https://github.com/manmeet3591/radarwow-mosaic
+pip install git+https://github.com/manmeet3591/radarwow-pipeline
 python -m radarwow.pipeline check radarwow-pipeline/examples/ktlx_20220505.toml   # validate
 python -m radarwow.pipeline run radarwow-pipeline/examples/ktlx_20220505.toml     # radar -> hourly rain -> gauges -> merged + report.md
 ```

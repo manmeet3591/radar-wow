@@ -244,7 +244,7 @@ def umbrella():
         done = sum(r[4] == DONE for r in rows)
         lines.append(f"| {num} | [radarwow-{k}](https://github.com/{ORG}/radarwow-{k}) | {title} | {done}/{len(rows)} |")
     lines += ["", "## Quick start", "", "```bash",
-              "pip install git+https://github.com/{0}/radarwow-pipeline git+https://github.com/{0}/radarwow-mosaic".format(ORG),
+              "pip install git+https://github.com/{0}/radarwow-pipeline".format(ORG),
               "python -m radarwow.pipeline check radarwow-pipeline/examples/ktlx_20220505.toml   # validate",
               "python -m radarwow.pipeline run radarwow-pipeline/examples/ktlx_20220505.toml     # radar -> hourly rain -> gauges -> merged + report.md",
               "```", "",
