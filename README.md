@@ -15,6 +15,17 @@ A generalised radar quantitative precipitation estimation (QPE) system for S, C 
 | 8 | [radarwow-mosaic](https://github.com/manmeet3591/radarwow-mosaic) | Compositing, mosaics and accumulation | 2/5 |
 | 9 | [radarwow-ml](https://github.com/manmeet3591/radarwow-ml) | Machine-learning QPE | 0/8 |
 | - | [radarwow-verify](https://github.com/manmeet3591/radarwow-verify) | Verification | 9/10 |
-| 10 | [radarwow-pipeline](https://github.com/manmeet3591/radarwow-pipeline) | End-to-end pipeline | 1/5 |
+| 10 | [radarwow-pipeline](https://github.com/manmeet3591/radarwow-pipeline) | End-to-end pipeline | 2/5 |
+
+## Quick start
+
+```bash
+pip install git+https://github.com/manmeet3591/radarwow-pipeline git+https://github.com/manmeet3591/radarwow-mosaic
+python -m radarwow.pipeline check radarwow-pipeline/examples/ktlx_20220505.toml   # validate
+python -m radarwow.pipeline run radarwow-pipeline/examples/ktlx_20220505.toml     # radar -> hourly rain -> gauges -> merged + report.md
+```
+
+Examples: one NEXRAD radar with US gauges (`ktlx_20220505`), four Finnish C-band radars in a mosaic (`finland_20230830`), and an IRIS radar in the Colombian Andes (`tablazo_20230820`). All data are public; nothing needs an account.
+
 
 Different radars bring different problems (code values, stored noise, reversed PHIDP sign, mislabelled fields, missing moments). `radarwow.core.diagnose` measures them on any file before the algorithms run.

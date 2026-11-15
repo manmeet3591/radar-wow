@@ -148,7 +148,7 @@ STAGES = {
     ], ["notebooks/01_ktlx_20220505_vs_mrms.ipynb", "notebooks/02_ktlx_20220505_vpr.ipynb", "notebooks/03_ktlx_20220505_advection.ipynb", "notebooks/04_kdax_20211024_blockage.ipynb", "notebooks/05_adaptive_alpha.ipynb", "notebooks/06_fianj_20230830_cband.ipynb", "notebooks/07_tablazo_20230820_iris.ipynb"]),
     "pipeline": ("10", "End-to-end pipeline", "chains the stages per radar from a config; India / Delhi (IMD C-band, ISRO S-band) first", [
         ("hourly totals from raw NEXRAD (chain of verify notebooks 01-05)", "`hourly_totals`", "QVP ML, VPR, blockage + hybrid scan, adaptive-alpha synthetic rate, advection totals", "", DONE),
-        ("config-driven chain", "`Pipeline.from_toml`", "checks bands and moments before running", "", PLAN),
+        ("config-driven run: radars, mosaic, gauges, merging, report", "`Pipeline.from_toml`, `python -m radarwow.pipeline`", "examples/*.toml; every key validated before running", "", DONE),
         ("India radar review", "-", "Bhat, Vivekanandan & Pradhan 2025, MAUSAM", "10.54302/mausam.v76i1.6497", REVIEW),
         ("India QPE", "-", "Sharma et al. 2025, Phys. Chem. Earth", "10.1016/j.pce.2025.104182", REVIEW),
         ("India dual-pol QPE", "-", "Saini et al. 2026, Radio Science", "10.1029/2025RS008484", REVIEW),
@@ -243,6 +243,13 @@ def umbrella():
         num, title, desc, rows, _ = STAGES[k]
         done = sum(r[4] == DONE for r in rows)
         lines.append(f"| {num} | [radarwow-{k}](https://github.com/{ORG}/radarwow-{k}) | {title} | {done}/{len(rows)} |")
+    lines += ["", "## Quick start", "", "```bash",
+              "pip install git+https://github.com/{0}/radarwow-pipeline git+https://github.com/{0}/radarwow-mosaic".format(ORG),
+              "python -m radarwow.pipeline check radarwow-pipeline/examples/ktlx_20220505.toml   # validate",
+              "python -m radarwow.pipeline run radarwow-pipeline/examples/ktlx_20220505.toml     # radar -> hourly rain -> gauges -> merged + report.md",
+              "```", "",
+              "Examples: one NEXRAD radar with US gauges (`ktlx_20220505`), four Finnish C-band radars in a mosaic (`finland_20230830`), "
+              "and an IRIS radar in the Colombian Andes (`tablazo_20230820`). All data are public; nothing needs an account.", ""]
     lines += ["", "Different radars bring different problems (code values, stored noise, reversed PHIDP sign, mislabelled fields, "
               "missing moments). `radarwow.core.diagnose` measures them on any file before the algorithms run.", ""]
     (ROOT / "README.md").write_text("\n".join(lines))
