@@ -125,7 +125,7 @@ STAGES = {
         ("accumulation", "`AdvectionAccumulation`", "motion-corrected sums", "", PLAN),
     ], ["notebooks/01_finland_mosaic.ipynb", "notebooks/02_oklahoma_mosaic.ipynb"]),
     "ml": ("9", "Machine-learning QPE", "learned estimators, with physics-based stages as inputs and baselines", [
-        ("RainForest (random forest)", "`RainForest`", "Wolfensberger et al. 2021, AMT", "10.5194/amt-14-3169-2021", PLAN),
+        ("RainForest-style correction (proof of concept, leave-one-case-out)", "`RainForestQPE`, `leave_one_case_out`", "Wolfensberger et al. 2021, AMT", "10.5194/amt-14-3169-2021", DONE),
         ("deep learning QPE", "-", "Chen et al. 2019, GRL", "10.1029/2019GL084771", PLAN),
         ("satellite-to-radar", "-", "Hilburn et al. 2021, JAMC", "10.1175/JAMC-D-20-0084.1", PLAN),
         ("deep learning QPE", "-", "Li, Chen & Han 2023, IEEE TGRS", "10.1109/TGRS.2023.3280799", PLAN),
@@ -133,12 +133,13 @@ STAGES = {
         ("deep learning QPE", "-", "Osborne et al. 2023, AIES", "10.1175/AIES-D-22-0053.1", PLAN),
         ("radar + humidity fusion QPE (MCB-Net)", "-", "Cui et al. 2025, IEEE TGRS (talk)", "10.1109/TGRS.2025.3585737", REVIEW),
         ("cGAN beam-blockage infill", "-", "Tan & Chen 2023, IEEE TGRS (talk)", "10.1109/TGRS.2023.3286181", REVIEW),
-    ], ""),
+    ], "notebooks/01_rainforest_proof_of_concept.ipynb"),
     "verify": ("-", "Verification", "matching radar estimates to references (MRMS, gauges), scores stratified by range and hour", [
         ("MRMS reference from AWS", "`fetch_mrms`", "Zhang et al. 2016, BAMS (MRMS)", "10.1175/BAMS-D-14-00174.1", DONE),
         ("polar-to-grid matching", "`gate_latlon`, `to_mrms_grid`", "4/3-Earth beam geometry, cell averaging", "", DONE),
         ("model freezing level", "`hrrr_freezing_level`", "HRRR analysis on AWS (byte-range GRIB2)", "", DONE),
         ("continuous scores", "`scores`", "bias ratio, RMSE, correlation, MAE", "", DONE),
+        ("ISRO radar archive (Cherrapunji, SHAR, TERLS)", "`radarwow.core.mosdac_search`, `mosdac_download`", "MOSDAC; download needs an account", "", DONE),
         ("hourly gauges, Finland (FMI open data)", "`fetch_fmi`", "FMI WFS PRA_PT1H_ACC", "", DONE),
         ("0 C height outside the US", "`pressure_level_freezing_level`, `t2m_freezing_level`", "Open-Meteo pressure levels; 2 m temperature fallback", "", DONE),
         ("hourly gauges, Colombia (IDEAM open data)", "`fetch_ideam`", "datos.gov.co s54a-sgyg, 10-min, local time (UTC-5)", "", DONE),

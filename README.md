@@ -13,8 +13,8 @@ A generalised radar quantitative precipitation estimation (QPE) system for S, C 
 | 6 | [radarwow-estimation](https://github.com/manmeet3591/radarwow-estimation) | Rain-rate estimators, VPR, blockage, hybrid scan | 11/12 |
 | 7 | [radarwow-merging](https://github.com/manmeet3591/radarwow-merging) | Gauge merging and uncertainty | 3/5 |
 | 8 | [radarwow-mosaic](https://github.com/manmeet3591/radarwow-mosaic) | Compositing, mosaics and accumulation | 2/5 |
-| 9 | [radarwow-ml](https://github.com/manmeet3591/radarwow-ml) | Machine-learning QPE | 0/8 |
-| - | [radarwow-verify](https://github.com/manmeet3591/radarwow-verify) | Verification | 9/10 |
+| 9 | [radarwow-ml](https://github.com/manmeet3591/radarwow-ml) | Machine-learning QPE | 1/8 |
+| - | [radarwow-verify](https://github.com/manmeet3591/radarwow-verify) | Verification | 10/11 |
 | 10 | [radarwow-pipeline](https://github.com/manmeet3591/radarwow-pipeline) | End-to-end pipeline | 2/5 |
 
 ## Quick start
