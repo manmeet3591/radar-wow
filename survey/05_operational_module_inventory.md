@@ -15,7 +15,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 | Module | Source system | radar-wow |
 |---|---|---|
 | Raw radar to standard format (Level II, ODIM, IRIS, CfRadial, UF, Rainbow, GAMIC) | MRMS, BALTRAD (OdimH5 injector) | **built** read (`core.open_volume`, IRIS one-sweep files, ODIM); **partial** write (products as netCDF; no CfRadial/ODIM export of corrected volumes) |
-| Split-file volume assembly (one file per moment / per elevation: OPERA BE, DE, FR) | OPERA | **missing** (IRIS version built; ODIM per-scan/per-moment files next) |
+| Split-file volume assembly (one file per moment / per elevation: OPERA BE, DE, FR) | OPERA | **built** `core.opera_files` + `open_volume(list)` (150 OPERA radars, 21 countries) |
 | BUFR (older OPERA volumes) | OPERA (bbufr) | **missing** |
 | Radar network metadata, VCP/scan-strategy handling | MRMS | **partial** (unique tilts, split cuts, damaged files) |
 | CF / ODIM / GRIB2 / GeoTIFF product export | MRMS, BALTRAD (cf exporter) | **partial** (netCDF only) |
@@ -29,7 +29,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 | Bayesian QC using Doppler moments when dual-pol is degraded | MRMS (Tang 2020) | **missing** |
 | Ground clutter (CMD, Hubbert 2009) | NCAR / NEXRAD | **built** `qc.Hubbert2009CMD` (not wired into pipeline) |
 | Anomaly removal (clutter, speckle, emitters) | BALTRAD bropo | **partial** `qc.Despeckle`, `qc.InterferenceSpikes` |
-| Hit-accumulation clutter map (static clutter climatology) | BALTRAD hac | **missing** |
+| Hit-accumulation clutter map (static clutter climatology) | BALTRAD hac | **built** `qc.ClutterMap` (TERLS: 97 % of Ghats clutter removed, 4 % rain lost) |
 | radvol spike / speck / non-met / beam-broadening / attenuation quality | BALTRAD radvol | **partial** (spikes, speckle, attenuation built; broadening and non-met QI missing) |
 | Biological echo (birds, insects) | MRMS QC, MistNet | **missing** (MistNet stub) |
 | Sun-spike detection and sun monitoring (calibration, pointing) | BALTRAD scansun, NEXRAD | **missing** |
@@ -67,13 +67,13 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 | Cartesian to polar | MRMS | **missing** |
 | 3-D reflectivity mosaic (33 CAPPIs, 0.5-19 km) | MRMS MergedReflectivityQC | **missing** |
 | 3-D ZDR and rhoHV mosaics | MRMS MergedZdr, MergedRhoHV | **missing** |
-| Composite reflectivity (max, "optimal", low-level 0-4 km, layer composites) and its height | MRMS, OPERA DBZH | **missing** |
+| Composite reflectivity (max, "optimal", low-level 0-4 km, layer composites) and its height | MRMS, OPERA DBZH | **partial** (lowest-elevation and column max on the OPERA grid; no layer composites) |
 | Base reflectivity mosaic / reflectivity at lowest altitude | MRMS | **missing** (rain mosaic only) |
 | Isothermal reflectivity (0, -5, -10, -15, -20 C) | MRMS Reflectivity_xC | **missing** |
 | Hourly max composite / base reflectivity | MRMS CREF/BREF_1HR_MAX | **missing** |
 | Rain mosaic, quality-weighted / max-quality | MRMS, OPERA RATE/ACRR, BALTRAD | **built** `mosaic.mosaic_hourly` (hourly totals) |
 | Seamless hybrid scan reflectivity (with VPR) and its height | MRMS SeamlessHSR(Height) | **partial** (per-radar hybrid scan of rates; no SHSR Z product) |
-| OPERA grid (LAEA 2 km) output, ODIM composite files | OPERA | **missing** |
+| OPERA grid (LAEA 1 km / 2 km) products: max reflectivity, rain rate (lowest beam), 1-h accumulation | OPERA | **built** `mosaic.opera` (compared with OPERA, mosaic notebooks 03-04); ODIM file export **missing** |
 
 ## F. Severe-storm products
 
@@ -136,7 +136,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 
 ## Summary
 
-Counting the 74 rows above: 21 built, 13 partial and 40 missing. radar-wow is strongest where it started, in
+Counting the 74 rows above: 21 built, 13 partial and 40 missing on 28 Nov; with the OPERA and TERLS work of 29 Nov, 24 built, 14 partial and 36 missing. radar-wow is strongest where it started, in
 rain estimation (QC for rain, KDP, attenuation, melting layer, VPR, blockage, rain relations, accumulation,
 gauge merging, verification) and in running the same chain on S and C band from three countries' formats. The
 large missing families are the ones outside QPE: Doppler velocity (dealiasing, shear, rotation), 3-D reflectivity
