@@ -45,7 +45,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 |---|---|---|
 | PHIDP processing, KDP (Vulpiani, LP, regression) | BALTRAD ppc, NEXRAD | **built** `kdp.*` |
 | Attenuation correction S/C/X (linear, ZPHI, self-consistent) | BALTRAD ppc, MRMS X-band | **built** `attenuation.*` (X tested on samples only) |
-| Hydrometeor classification (NEXRAD HCA, w2hydromet with NSE) | NEXRAD, WDSS-II | **missing** |
+| Hydrometeor classification (NEXRAD HCA, w2hydromet with NSE; MeteoSwiss semi-supervised) | NEXRAD, WDSS-II, MeteoSwiss | **partial** `classification.Besic2016HydroClass` (C/X centroids; NEXRAD HCA, Park 2009, for S band missing) |
 | Melting layer / bright band top and bottom | MRMS BrightBandTop/BottomHeight | **built** `classification.melting_layer_from_volume` (no gridded product) |
 | ZDR / Z calibration (natural targets, self-consistency, birdbath, sun) | NEXRAD, BALTRAD | **built** `calibration.*` (birdbath and sun missing) |
 
