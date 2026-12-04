@@ -854,9 +854,9 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <thead><tr><th>hour (UTC)</th><th>radar-wow synthetic: total ÷ reference</th><th>correlation</th><th>MRMS radar-only: total ÷ reference</th><th>correlation</th></tr></thead>
 <tbody>
 <tr><td>07–08</td><td class="num">1.18</td><td class="num">0.94</td><td class="num">1.10</td><td class="num">0.98</td></tr>
-<tr><td>08–09</td><td class="num best">1.06</td><td class="num">0.93</td><td class="num">1.14</td><td class="num">0.99</td></tr>
+<tr><td>08–09</td><td class="num best">1.06</td><td class="num">0.96</td><td class="num">1.15</td><td class="num">0.99</td></tr>
 <tr><td>09–10</td><td class="num best">1.18</td><td class="num">0.92</td><td class="num">1.26</td><td class="num">0.98</td></tr>
-<tr><td>10–11</td><td class="num best">1.08</td><td class="num">0.77</td><td class="num">1.22</td><td class="num">0.97</td></tr>
+<tr><td>10–11</td><td class="num best">1.07</td><td class="num">0.83</td><td class="num">1.22</td><td class="num">0.97</td></tr>
 </tbody></table></div>
 <p class="note">Cells within 150 km of the radar, about 40,000 to 50,000 per hour. A ratio of 1.00 means the same total rain as the gauge-corrected reference.</p>
 <p>Read it this way. In total amount, our single-radar estimate is as close to the gauge-corrected reference as the US national system's own radar-only product, and closer in three of four hours. In pattern (correlation), MRMS is clearly better. Part of that is unfair, because the reference is MRMS radar-only adjusted with gauges, so the two are bound to look alike. Part is real: MRMS uses several radars and corrects for storm motion.</p>
@@ -870,8 +870,8 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <thead><tr><th>distance from radar</th><th>total ÷ reference, by hour</th></tr></thead>
 <tbody>
 <tr><td>0–50 km</td><td class="num">0.96 to 1.29</td></tr>
-<tr><td>50–100 km</td><td class="num">1.02 to 1.11</td></tr>
-<tr><td>100–150 km</td><td class="num">1.17 to 1.53</td></tr>
+<tr><td>50–100 km</td><td class="num">1.01 to 1.11</td></tr>
+<tr><td>100–150 km</td><td class="num">1.14 to 1.53</td></tr>
 </tbody></table></div>
 <p>The radar beam widens as it travels: at 150 km it is about 2.6 km tall. Its upper part reaches the melting layer, where the bright band inflates Z, so we overestimate. The fix is the <b>vertical profile of reflectivity (VPR) correction</b> (Zhang &amp; Qi 2010): learn how Z changes with height from the radar's own data and bring far-range values down to what they would be near the ground. Chapter 10 does exactly that.</p>
 
@@ -947,9 +947,9 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <thead><tr><th>hour (UTC)</th><th>100–150 km, before</th><th>after VPR</th><th>all 0–150 km, before</th><th>after VPR</th></tr></thead>
 <tbody>
 <tr><td>07–08</td><td class="num">1.22</td><td class="num best">1.17</td><td class="num">1.18</td><td class="num best">1.14</td></tr>
-<tr><td>08–09</td><td class="num">1.17</td><td class="num best">1.15</td><td class="num">1.06</td><td class="num best">1.05</td></tr>
+<tr><td>08–09</td><td class="num">1.14</td><td class="num best">1.13</td><td class="num">1.06</td><td class="num">1.06</td></tr>
 <tr><td>09–10</td><td class="num">1.53</td><td class="num best">1.32</td><td class="num">1.18</td><td class="num best">1.11</td></tr>
-<tr><td>10–11</td><td class="num">1.22</td><td class="num best">1.06</td><td class="num">1.08</td><td class="num best">1.02</td></tr>
+<tr><td>10–11</td><td class="num">1.22</td><td class="num best">1.06</td><td class="num">1.07</td><td class="num best">1.01</td></tr>
 </tbody></table></div>
 <p class="note">Hourly total ÷ MRMS gauge-corrected total for the synthetic estimate; 1.00 is a perfect total. Correlation stayed the same or improved (at 100–150 km in the last hour, 0.63 → 0.69).</p>
 <figure>
@@ -960,7 +960,7 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <div class="key"><div class="ic">!</div><div>
 <p><b>It helps, but it is not finished.</b> In the worst hour, two-fifths of the far-range excess is left. Two reasons:</p>
 <p>1. The paper only corrects columns with at least 30 dBZ, so lighter rain seen through the bright band stays too high.</p>
-<p>2. The fits are noisy on a weak, patchy bright band. Below, the fitted peak jumps between 2 and 4 km and some fitted bottoms fall to 1 km, well below the melting layer the radar itself detects. 11 of 44 volumes got no correction.</p>
+<p>2. The fits are noisy on a weak, patchy bright band. Below, the fitted peak jumps between 2 and 4 km and some fitted bottoms fall to 1 km, well below the melting layer the radar itself detects. 12 of 44 volumes got no correction.</p>
 <p>The obvious fix is to anchor the fit to the radar's own melting layer. We have not tuned anything yet, because this case is also the one we score against; tuning here would flatter the result. New cases come first.</p>
 </div></div>
 <figure>
@@ -972,7 +972,7 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <hr class="sec">
 <div class="eyebrow">code: radarwow-estimation / advection_accumulate · notebook: radarwow-verify / 03_ktlx_20220505_advection</div>
 <h2 id="motion">11. Hourly totals that follow the storm</h2>
-<p>A radar takes a snapshot of the rain about every 6 minutes. To get an hourly total, the simplest way is to assume each snapshot's rain stays put until the next one. But storms move. That night they moved at about 60 km/h, so a rain cell travelled 6.6 km between two snapshots. Holding each snapshot paints the cell once every 6.6 km and leaves dry gaps in between: <b>stripes</b>.</p>
+<p>A radar takes a snapshot of the rain about every 6 minutes. To get an hourly total, the simplest way is to assume each snapshot's rain stays put until the next one. But storms move. That night they moved at about 66 km/h, so a rain cell travelled 7.3 km between two snapshots. Holding each snapshot paints the cell once every 7.3 km and leaves dry gaps in between: <b>stripes</b>.</p>
 
 <figure>
   <div class="frame">
@@ -988,7 +988,7 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
       <text x="20" y="152" style="fill:var(--ink)" font-weight="600">Following the motion</text>
       <rect x="48" y="166" width="584" height="44" rx="22" style="fill:var(--zdr);fill-opacity:0.55"/>
       <path d="M300 188 L 380 188" style="stroke:var(--ink);stroke-width:1.5;marker-end:url(#arr2)"/>
-      <text x="390" y="192" style="fill:var(--ink)">storm motion, ~60 km/h</text>
+      <text x="390" y="192" style="fill:var(--ink)">storm motion, ~66 km/h</text>
       <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" style="fill:var(--ink)"/></marker></defs>
     </g>
   </svg>
@@ -1017,15 +1017,15 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <thead><tr><th>hour (UTC)</th><th>correlation, holding</th><th>correlation, following</th><th>error (RMSE) change</th><th>total ÷ reference, following</th></tr></thead>
 <tbody>
 <tr><td>07–08</td><td class="num">0.89</td><td class="num best">0.93</td><td class="num">−25 %</td><td class="num">1.04</td></tr>
-<tr><td>08–09</td><td class="num">0.90</td><td class="num best">0.94</td><td class="num">−22 %</td><td class="num">1.05</td></tr>
+<tr><td>08–09</td><td class="num">0.92</td><td class="num best">0.97</td><td class="num">−38 %</td><td class="num">1.08</td></tr>
 <tr><td>09–10</td><td class="num">0.89</td><td class="num best">0.95</td><td class="num">−31 %</td><td class="num">1.12</td></tr>
-<tr><td>10–11</td><td class="num">0.74</td><td class="num best">0.88</td><td class="num">−36 %</td><td class="num">0.99</td></tr>
+<tr><td>10–11</td><td class="num">0.82</td><td class="num best">0.89</td><td class="num">−22 %</td><td class="num">0.98</td></tr>
 </tbody></table></div>
 <p class="note">Synthetic estimate with the VPR correction, every 1 km cell within 150 km of the radar, against MRMS gauge-corrected rain. A cell with no radar echo counts as no rain. Chapters 9 and 10 instead skipped cells with echo in fewer than 48 minutes of the hour, so their numbers differ a little from these.</p>
 
 <figure>
   <div class="frame"><img src="fig/adv_corr.png" alt="Correlation by hour with and without motion correction, compared with MRMS radar-only" loading="lazy"></div>
-  <figcaption><b>Pattern agreement by hour.</b> Dashed: holding each scan. Solid: following the motion. Black: MRMS radar-only. The weak last hour from chapter 9 was mostly stripes; with motion it rises from 0.74 to 0.88.</figcaption>
+  <figcaption><b>Pattern agreement by hour.</b> Dashed: holding each scan. Solid: following the motion. Black: MRMS radar-only. The weak last hour from chapter 9 was mostly stripes; with motion it rises from 0.82 to 0.89.</figcaption>
 </figure>
 
 <div class="key"><div class="ic">!</div><div>
@@ -1193,18 +1193,18 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <p>The gauges are the US HADS network, about 100 around KTLX and 230 around KDAX, free from the Iowa Environmental Mesonet. They come almost unchecked.</p>
 
 <div class="key"><div class="ic">!</div><div>
-<p><b>Six bad gauges can turn the result upside down.</b> Around KTLX, merging first made things worse than the radar alone. Six of 303 gauge-hours caused it: one gauge reporting 46 mm in an hour under 4 mm of radar rain, one reporting an hour late, and gauges stuck at zero under heavy rain. MRMS's own analysis agrees with the radar at each of them. A check that drops gauges far from the (bias-scaled) radar removed them, and the radar–gauge correlation went from 0.60 to 0.92.</p>
+<p><b>Six bad gauges can turn the result upside down.</b> Around KTLX, merging first made things worse than the radar alone. Six of 330 gauge-hours caused it: one gauge reporting 46 mm in an hour under 4 mm of radar rain, one reporting an hour late, and gauges stuck at zero under heavy rain. MRMS's own analysis agrees with the radar at each of them. A check that drops gauges far from the (bias-scaled) radar removed them, and the radar–gauge correlation went from 0.60 to 0.92.</p>
 </div></div>
 
 <div class="tbl"><table>
 <thead><tr><th>method</th><th>KTLX (Oklahoma)</th><th>KDAX (California)</th></tr></thead>
 <tbody>
-<tr><td>radar only (error at hidden gauges)</td><td class="num">0.74 mm</td><td class="num">3.62 mm</td></tr>
+<tr><td>radar only (error at hidden gauges)</td><td class="num">0.71 mm</td><td class="num">3.62 mm</td></tr>
 <tr><td>one factor (mean field bias)</td><td class="num">−9 %</td><td class="num">−15 %</td></tr>
-<tr><td>local factors (Brandes)</td><td class="num">−2 %</td><td class="num">−37 %</td></tr>
-<tr><td>gauges only (kriging)</td><td class="num">+33 %</td><td class="num">−49 %</td></tr>
-<tr><td>conditional merging</td><td class="num best">−19 %</td><td class="num">−50 %</td></tr>
-<tr><td>kriging with external drift</td><td class="num">−11 %</td><td class="num best">−51 %</td></tr>
+<tr><td>local factors (Brandes)</td><td class="num">−4 %</td><td class="num">−37 %</td></tr>
+<tr><td>gauges only (kriging)</td><td class="num">+30 %</td><td class="num">−49 %</td></tr>
+<tr><td>conditional merging</td><td class="num best">−21 %</td><td class="num">−50 %</td></tr>
+<tr><td>kriging with external drift</td><td class="num">−12 %</td><td class="num best">−51 %</td></tr>
 </tbody></table></div>
 <p class="note">Mean absolute error at the hidden gauge, change from radar only, after the gauge check, four hours each. With basic checks only, KDAX still gains 34 % with the best methods; KTLX gains nothing.</p>
 <p>The two cases teach different things. In Oklahoma the rain came in cells, and gauges were about 30 km apart: interpolating the gauges alone misses the cells, so the radar's map is essential and the gauges mostly fix the amounts. In California the rain was steady and widespread and the gauges were dense: they carry most of the information, and the radar adds detail between them. The single factor helps least there, because the radar's error was not uniform: twice too low in the mountains, nearly right in the south.</p>
@@ -1260,8 +1260,8 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <div class="tbl"><table>
 <thead><tr><th>within 150 km of KTLX</th><th>correlation</th><th>total ÷ reference</th></tr></thead>
 <tbody>
-<tr><td>KTLX alone</td><td class="num">0.90–0.97</td><td class="num">0.99–1.07</td></tr>
-<tr><td>four-radar mosaic</td><td class="num best">0.92–0.98</td><td class="num">1.00–1.12</td></tr>
+<tr><td>KTLX alone</td><td class="num">0.90–0.97</td><td class="num">0.98–1.07</td></tr>
+<tr><td>four-radar mosaic</td><td class="num best">0.93–0.98</td><td class="num">1.00–1.11</td></tr>
 <tr><td>MRMS radar-only</td><td class="num">0.97–0.99</td><td class="num">1.12–1.32</td></tr>
 </tbody></table></div>
 <p>Where KTLX already sees well, the mosaic helps a little (error down by up to 13 %). MRMS still matches the pattern better; it combines rain rates every 2 minutes from more radars, where we combine hourly totals. In Finland the four-radar mosaic correlates with the gauges at 0.91, and with the gauges merged in (kriging with external drift, leave-one-out) the error falls by 44 % and the bias goes from 0.55 to 1.04.</p>
@@ -1318,12 +1318,12 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <div class="tbl"><table>
 <thead><tr><th>error at the gauges (all five cases)</th><th>MAE</th></tr></thead>
 <tbody>
-<tr><td>radar only</td><td class="num best">2.66 mm</td></tr>
-<tr><td>forest, each case predicted by a model trained on the other four</td><td class="num">3.05 mm</td></tr>
-<tr><td>forest, random split of gauge-hours</td><td class="num">1.71 mm</td></tr>
+<tr><td>radar only</td><td class="num best">2.62 mm</td></tr>
+<tr><td>forest, each case predicted by a model trained on the other four</td><td class="num">3.00 mm</td></tr>
+<tr><td>forest, random split of gauge-hours</td><td class="num">1.68 mm</td></tr>
 </tbody></table></div>
 <div class="key"><div class="ic">!</div><div>
-<p><b>The impressive number is the wrong one.</b> A random split puts gauge-hours from the same storm into both training and test, so the forest learns each storm's bias from its neighbours. On a storm it has not seen, it does worse than the radar alone: the radar-to-gauge ratio of the five cases ranges from 0.43 to 1.08, for reasons (drop sizes, rain below the beam) the features cannot see. With one event per radar there is nothing consistent to learn. A model needs a season or more from the same radars and gauges; for now, merging the gauges in (chapter 14) is the better use of them.</p>
+<p><b>The impressive number is the wrong one.</b> A random split puts gauge-hours from the same storm into both training and test, so the forest learns each storm's bias from its neighbours. On a storm it has not seen, it does worse than the radar alone: the radar-to-gauge ratio of the five cases ranges from 0.43 to 1.09, for reasons (drop sizes, rain below the beam) the features cannot see. With one event per radar there is nothing consistent to learn. A model needs a season or more from the same radars and gauges; for now, merging the gauges in (chapter 14) is the better use of them.</p>
 </div></div>
 <figure>
   <div class="frame"><img src="fig/rainforest.png" alt="Feature importance and forest predictions with each case left out" loading="lazy"></div>
@@ -1361,7 +1361,7 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <tr><td>3 Φ<sub>DP</sub> → K<sub>DP</sub></td><td><span class="pill p-ok">built</span></td><td>The last Py-ART difference; handle the hail bump δ explicitly.</td></tr>
 <tr><td>4 attenuation</td><td><span class="pill p-ok">built</span></td><td>Z<sub>DR</sub> constraint for β; hail, melting-layer and wet-radome loss.</td></tr>
 <tr><td>5 melting layer</td><td><span class="pill p-ok">built</span></td><td>Remove non-weather echo before the profiles; hydrometeor classification still to do.</td></tr>
-<tr><td>6 rain rate + totals</td><td><span class="pill p-ok">built</span></td><td>VPR built (far-range bias 1.17–1.53 → 1.06–1.32), fit to be anchored to the melting layer. Motion-corrected totals built (correlation 0.74–0.90 → 0.88–0.95). Blockage and hybrid scan built (closes about half the blockage loss). Drop-size-adaptive R(A) built (small-drop rain 0.5 → 0.8 of the reference).</td></tr>
+<tr><td>6 rain rate + totals</td><td><span class="pill p-ok">built</span></td><td>VPR built (far-range bias 1.14–1.53 → 1.06–1.32), fit to be anchored to the melting layer. Motion-corrected totals built (correlation 0.82–0.92 → 0.89–0.97). Blockage and hybrid scan built (closes about half the blockage loss). Drop-size-adaptive R(A) built (small-drop rain 0.5 → 0.8 of the reference).</td></tr>
 <tr><td>7 gauge merging</td><td><span class="pill p-ok">built</span></td><td>Five methods with leave-one-out checks and gauge quality control. More cases; a separate gauge network for verification.</td></tr>
 <tr><td>verify</td><td><span class="pill p-ok">built</span></td><td>First case done (KTLX vs MRMS). More cases, seasons and radars; rain gauges directly.</td></tr>
 <tr><td>10 pipeline</td><td><span class="pill p-ok">built</span></td><td>Config files: <code>python -m radarwow.pipeline run case.toml</code> runs radars, mosaic, gauges and merging and writes a report. Indian radars (MOSDAC) next.</td></tr>
@@ -1369,7 +1369,7 @@ hr.sec { border: 0; border-top: 1px solid var(--line); margin: 3em 0 0; }
 <tr><td>1 calibration</td><td><span class="pill p-ok">built</span></td><td>Z<sub>DR</sub> from snow, Z from self-consistency and from neighbours; offsets reported, not applied. GPM matching needs an Earthdata account.</td></tr>
 <tr><td>9 machine learning</td><td><span class="pill p-fix">proof of concept</span></td><td>Random forest with leave-one-case-out testing: not yet better than the radar; needs a season of data from one region.</td></tr>
 </tbody></table></div>
-<p>The state-of-the-art survey (four parts, about 400 verified references) is done and turned into a build plan. The first end-to-end rain map is now checked against gauge-corrected data. The brightband (VPR) correction now cuts the far-range overestimate in every hour. Hourly totals now follow storm motion, which removes the stripes and lifts the correlation with the reference to 0.88–0.95. Beam blockage from terrain is in, with the hybrid scan. A mountain case showed rain relations underestimating small-drop rain by half; letting the Z<sub>DR</sub> slope set R(A) brings that to about 0.8 without changing the Oklahoma case. Gauges now set the amounts: merging cuts the error at hidden gauges by 19 % in Oklahoma and about half in California. The chain also runs on Finnish C-band radars (ODIM files), and several radars now combine into one mosaic; on C band the amounts are still low against the gauges, and gauges fix that. Next: rain relations for C-band small-drop rain, calibration (stage 1) and the Indian radars.</p>
+<p>The state-of-the-art survey (four parts, about 400 verified references) is done and turned into a build plan. The first end-to-end rain map is now checked against gauge-corrected data. The brightband (VPR) correction now cuts the far-range overestimate in every hour. Hourly totals now follow storm motion, which removes the stripes and lifts the correlation with the reference to 0.89–0.97. Beam blockage from terrain is in, with the hybrid scan. A mountain case showed rain relations underestimating small-drop rain by half; letting the Z<sub>DR</sub> slope set R(A) brings that to about 0.8 without changing the Oklahoma case. Gauges now set the amounts: merging cuts the error at hidden gauges by 21 % in Oklahoma and about half in California. The chain also runs on Finnish C-band radars (ODIM files), and several radars now combine into one mosaic; on C band the amounts are still low against the gauges, and gauges fix that. Next: rain relations for C-band small-drop rain, calibration (stage 1) and the Indian radars.</p>
 
 <h3>Papers in this guide</h3>
 <ul class="note">
