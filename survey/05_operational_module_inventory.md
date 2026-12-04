@@ -45,7 +45,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 |---|---|---|
 | PHIDP processing, KDP (Vulpiani, LP, regression) | BALTRAD ppc, NEXRAD | **built** `kdp.*` |
 | Attenuation correction S/C/X (linear, ZPHI, self-consistent) | BALTRAD ppc, MRMS X-band | **built** `attenuation.*` (X tested on samples only) |
-| Hydrometeor classification (NEXRAD HCA, w2hydromet with NSE; MeteoSwiss semi-supervised) | NEXRAD, WDSS-II, MeteoSwiss | **partial** `classification.Besic2016HydroClass` (C/X centroids; NEXRAD HCA, Park 2009, for S band missing) |
+| Hydrometeor classification (NEXRAD HCA, w2hydromet with NSE; MeteoSwiss semi-supervised) | NEXRAD, WDSS-II, MeteoSwiss | **built** `classification.Park2009HCA` (S band; 69-88 % gate agreement with NEXRAD Level III N0H) and `Besic2016HydroClass` (C/X); beam-filling terms and convective/stratiform split missing |
 | Melting layer / bright band top and bottom | MRMS BrightBandTop/BottomHeight | **built** `classification.melting_layer_from_volume` (no gridded product) |
 | ZDR / Z calibration (natural targets, self-consistency, birdbath, sun) | NEXRAD, BALTRAD | **built** `calibration.*` (birdbath and sun missing) |
 
@@ -136,7 +136,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 
 ## Summary
 
-Counting the 74 rows above: 21 built, 13 partial and 40 missing on 28 Nov; with the OPERA and TERLS work of 29 Nov, 24 built, 14 partial and 36 missing. radar-wow is strongest where it started, in
+Counting the 74 rows above: 21 built, 13 partial and 40 missing on 28 Nov; with the OPERA and TERLS work of 29 Nov, 24 built, 14 partial and 36 missing; with hydrometeor classification (3 Dec), 25 built. radar-wow is strongest where it started, in
 rain estimation (QC for rain, KDP, attenuation, melting layer, VPR, blockage, rain relations, accumulation,
 gauge merging, verification) and in running the same chain on S and C band from three countries' formats. The
 large missing families are the ones outside QPE: Doppler velocity (dealiasing, shear, rotation), 3-D reflectivity
