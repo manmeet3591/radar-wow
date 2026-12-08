@@ -53,7 +53,7 @@ Status: **built** (code, tests, verified notebook) · **partial** · **missing**
 
 | Module | Source | radar-wow |
 |---|---|---|
-| Velocity dealiasing | MRMS v12.2, BALTRAD dealias | **missing** |
+| Velocity dealiasing | MRMS v12.2, BALTRAD dealias | **built** `doppler.RegionDealias` + Py-ART/UNRAVEL wrappers, synthetic-folding benchmark (dual-PRF correction missing) |
 | Azimuthal shear (LLSD), 0-2 km and 3-6 km merged | MRMS MergedAzShear | **missing** |
 | Rotation tracks (30 min to 24 h, two layers) | MRMS RotationTrack* | **missing** |
 | Wind profiles (VAD/VVP) | BALTRAD wrwp, NEXRAD VWP | **missing** |
